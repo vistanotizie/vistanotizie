@@ -1,0 +1,8 @@
+dist/
+.preview/
+content/drafts/*.json
+!content/drafts/.gitkeep
+.env*
+node_modules/
+content/trash/*.json
+inbox/*.json

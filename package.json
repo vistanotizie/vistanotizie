@@ -1,24 +1,16 @@
 {
   "name": "vistanotizie",
-  "version": "1.0.0",
+  "version": "2.2.0",
   "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
-  },
-  "dependencies": {
-    "fast-xml-parser": "^4.5.3",
-    "next": "^16.0.0",
-    "openai": "^6.3.0",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0"
-  },
-  "devDependencies": {
-    "@types/node": "^24.0.0",
-    "@types/react": "^19.1.0",
-    "@types/react-dom": "^19.1.0",
-    "typescript": "^5.9.0"
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test scripts/test.mjs",
+    "ingest": "node scripts/ingest.mjs",
+    "migrate": "node scripts/migrate.mjs"
   }
 }

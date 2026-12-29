@@ -1,0 +1,12 @@
+{
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": true,
+  "git": {
+    "deploymentEnabled": {
+      "preview-v2.2": false
+    }
+  }
+}

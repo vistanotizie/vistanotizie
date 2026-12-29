@@ -1,51 +1,17 @@
-# VistaNotizie
+# VistaNotizie 2.2 — ramo di prova
 
-Template completo per un sito news moderno in **Next.js App Router**, pronto per **Vercel**.
+Nuova architettura statica in Node.js, senza dipendenze esterne e senza chiamate API durante la navigazione. Questa branch è un ambiente di verifica del codice: non è un rilascio, non contiene gli articoli approvati sul computer della redazione e disattiva il deploy Git automatico per questo ramo in Vercel.
 
-## Funzioni incluse
+## Anteprima locale (Node.js >=22)
 
-- news reali da **feed RSS**
-- pagina dettaglio articolo
-- **riassunto AI** tramite OpenAI Responses API
-- fallback locale se la chiave API non è configurata
-- **immagini dinamiche** con `next/og`
-- dark / light mode con persistenza in `localStorage`
-- struttura già pronta per deploy
+- `npm run dev`: sito e redazione locale su http://localhost:3000/studio.
+- `npm test`: test automatici.
+- `npm run build`: genera i file statici in dist/; non pubblica online.
+- `npm run ingest -- percorso-file.json`: importa bozze in locale.
+- `npm run migrate -- percorso-cartella-2.1`: copia controllata dell'archivio locale precedente.
 
-## Avvio locale
+La redazione richiede revisione esplicita. Le bozze, il cestino, le guide demo e il pannello redazione non vengono inclusi nella build pubblicabile. Verificare fonti, originalità, eventuali rischi e licenze delle foto prima di approvare. Nessuna API pagante o automazione remota è integrata.
 
-```bash
-npm install
-npm run dev
-```
+## Pubblicazione
 
-Apri `http://localhost:3000`
-
-## Variabili ambiente
-
-Copia `.env.example` in `.env.local` e imposta:
-
-```env
-OPENAI_API_KEY=...
-OPENAI_MODEL=gpt-5.4
-RSS_MAX_ITEMS=40
-```
-
-Se `OPENAI_API_KEY` non è presente, il sito resta funzionante e usa un riassunto locale.
-
-## Deploy su Vercel
-
-1. Crea un nuovo progetto su Vercel.
-2. Carica il repository o questa cartella.
-3. Imposta le variabili ambiente in Project Settings.
-4. Esegui il deploy.
-
-## Feed RSS configurati
-
-Puoi modificarli in `lib/feeds.ts`.
-
-## Note pratiche
-
-- Le immagini vengono prese dal feed quando disponibili.
-- Se una notizia non contiene immagine, viene generata automaticamente tramite `/api/og`.
-- La pagina dettaglio rilegge l'articolo dai feed correnti. Se una notizia esce dal feed, la pagina può non essere più disponibile.
+Non unire questa branch a main finché non sono verificati dati editoriali, anteprima, quote dell'hosting e obblighi editoriali.
