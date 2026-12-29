@@ -70,5 +70,11 @@
       "url": "https://www.cancer.gov/types/breast/screening/dense-breasts",
       "note": "Fonte scientifica istituzionale indipendente che spiega la densità mammaria, il rischio oncologico e i limiti della mammografia."
     }
-  ]
+  ],
+  "image": {
+    "src": "/assets/illustrazione-mammografia.webp",
+    "alt": "Postazione radiologica illustrativa con immagini mammografiche simulate e apparecchiatura sullo sfondo.",
+    "credit": "Illustrazione generata con IA per VistaNotizie; non è una fotografia documentaria.",
+    "license": "Uso editoriale VistaNotizie"
+  }
 }

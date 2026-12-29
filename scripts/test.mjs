@@ -87,7 +87,7 @@ test('SEO: JSON-LD non interrompe il tag script',()=>{
 test('SEO: produzione, anteprima remota, bozze e categorie vuote',async t=>{
  const location=await fixture(t);
  const a={...demo[0],slug:'seo-notizia',type:'notizia',title:'Notizia di test per verificare i metadati'};
- const b={...demo[1],slug:'seo-guida',type:'guida',title:'Guida di test con immagine documentata',image:{src:'/assets/test-seo.png',alt:'Foto di prova',credit:'Foto di test',license:'Uso di test'}};
+ const b={...demo[1],slug:'seo-guida',type:'guida',title:'Guida di test con immagine documentata',image:{src:'/assets/test-seo.png',alt:'Foto di prova',credit:'Illustrazione generata con IA per VistaNotizie',license:'Uso di test'}};
  const draft={...demo[2],slug:'seo-bozza',title:'Bozza riservata: non indicizzare'};
  await fs.writeFile(path.join(location,'assets','test-seo.png'),png);
  for(const x of [a,b])await fs.writeFile(path.join(location,'content','published',x.slug+'.json'),JSON.stringify(x));
@@ -100,6 +100,8 @@ test('SEO: produzione, anteprima remota, bozze e categorie vuote',async t=>{
  const homeData=JSON.parse(homepage.match(/type="application\/ld\+json">(.*?)<\/script>/s)[1]);
  assert.ok(homeData['@graph'].some(n=>n['@type']==='WebSite'));
  assert.ok(homeData['@graph'].some(n=>n['@type']==='Organization'));
+ assert.match(homepage,/class="image-note">Illustrazione IA/);
+ assert.match(await pub("categoria/"+b.category+"/index.html"),/loading="lazy"/);
  const category=await pub('categoria/'+a.category+'/index.html');
  assert.match(category,/content="index,follow,max-image-preview:large"/);
  const emptyCategory=await pub('categoria/attualita/index.html');
@@ -131,6 +133,8 @@ test('SEO: produzione, anteprima remota, bozze e categorie vuote',async t=>{
  assert.equal(guideData['@type'],'Article');
  assert.deepEqual(guideData.image,['https://vistanotizie.it/assets/test-seo.png']);
  assert.match(guide,/name="twitter:card" content="summary_large_image"/);
+ assert.match(guide,/loading="eager" fetchpriority="high"/);
+ assert.match(guide,/Illustrazione generata con IA per VistaNotizie/);
  assert.match(guide,/property="og:image" content="https:\/\/vistanotizie.it\/assets\/test-seo.png"/);
  await assert.rejects(fs.access(path.join(location,'dist','bozza','seo-bozza')));
  for(const changes of [{VERCEL_ENV:'preview',VERCEL:'1'},{VERCEL:'1'}]){

@@ -64,5 +64,11 @@
       "url": "https://www.epo.org/en/searching-for-patents/technical/publication-server",
       "note": "Fonte ufficiale che distingue pubblicazioni di domande e documenti relativi ai brevetti concessi."
     }
-  ]
+  ],
+  "image": {
+    "src": "/assets/illustrazione-brevetti.webp",
+    "alt": "Disegni tecnici, calibro e ingranaggio su un banco di progettazione, in una rappresentazione illustrativa.",
+    "credit": "Illustrazione generata con IA per VistaNotizie; non è una fotografia documentaria.",
+    "license": "Uso editoriale VistaNotizie"
+  }
 }
