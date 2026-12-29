@@ -1,6 +1,6 @@
 # VistaNotizie 2.2 — ramo di prova
 
-Nuova architettura statica in Node.js, senza dipendenze esterne e senza chiamate API durante la navigazione. Questa branch è un ambiente di verifica del codice: non è un rilascio, non contiene gli articoli approvati sul computer della redazione e disattiva il deploy Git automatico per questo ramo in Vercel.
+Nuova architettura statica in Node.js, senza dipendenze esterne e senza chiamate API durante la navigazione. Questa branch è un ambiente di verifica del codice: non è un rilascio, include solo i contenuti approvati e revisionati destinati al futuro rilascio e disattiva il deploy Git automatico per questo ramo in Vercel.
 
 ## Anteprima locale (Node.js >=22)
 
@@ -15,3 +15,11 @@ La redazione richiede revisione esplicita. Le bozze, il cestino, le guide demo e
 ## Pubblicazione
 
 Non unire questa branch a main finché non sono verificati dati editoriali, anteprima, quote dell'hosting e obblighi editoriali.
+
+
+## SEO prima del rilascio
+
+- Le pagine pubblicabili espongono titoli, sommari, URL canonici, metadati social e dati strutturati `NewsArticle` per notizie e `Article` per guide e approfondimenti. Le immagini entrano nei metadati solo se presenti nell'articolo; non si inventano orari, date di modifica, fotografi o immagini.
+- Una sitemap XML elenca solo le pagine indicizzabili (non le categorie vuote, gli errori o le bozze). Le anteprime locali e le build Vercel non-production riportano `noindex`: in Vercel mantenere disponibili le variabili di sistema `VERCEL_ENV` / `VERCEL_TARGET_ENV` e verificare il tipo di deployment prima di pubblicare. Una build normale senza indicatori Vercel produce il sito statico destinato alla produzione.
+- Dopo il rilascio: verificare HTTPS, allineare il dominio principale a https://vistanotizie.it e il reindirizzamento da www, controllare che le pagine pubbliche non abbiano una protezione/noindex accidentale, verificare gli URL e la sitemap con Google Search Console (proprietà dominio tramite DNS), poi inviare la sitemap e richiedere l'indicizzazione. Con il Test dei risultati avanzati controllare un articolo notizia e uno di approfondimento; correggere eventuali avvisi. Quando si accumulano contenuti reali, valutare anche Google News.
+- La SEO tecnica non garantisce indicizzazione, posizionamento o ammissione alle funzioni di Google News. Continuare con notizie verificate, fonti consultabili, trasparenza editoriale e informazioni identificative/contatti reali prima del lancio.
