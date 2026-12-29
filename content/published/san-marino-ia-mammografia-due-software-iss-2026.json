@@ -1,0 +1,74 @@
+{
+  "slug": "san-marino-ia-mammografia-due-software-iss-2026",
+  "title": "San Marino, due software di intelligenza artificiale a supporto della lettura delle mammografie",
+  "summary": "Donati all'Istituto per la Sicurezza Sociale due programmi che aiuteranno i radiologi a interpretare le mammografie e a valutare la densità del tessuto mammario.",
+  "category": "tecnologia",
+  "type": "notizia",
+  "date": "2026-12-29",
+  "sections": [
+    {
+      "heading": "Cosa è successo",
+      "paragraphs": [
+        "Il 28 dicembre 2026 la diagnostica senologica di San Marino ha ricevuto due nuovi strumenti informatici destinati a integrare l'intelligenza artificiale nel lavoro quotidiano degli specialisti. I programmi, Mammo Dx e Mammo Density, sono stati consegnati all'Istituto per la Sicurezza Sociale (ISS) grazie alla raccolta fondi promossa dall'Associazione Sammarinese Donne Operate al Seno, da Giorgia Boutique e dal Soroptimist Club San Marino nell'ambito delle iniziative dell'Ottobre Rosa.",
+        "I due software svolgono compiti differenti. Mammo Dx evidenzia le zone delle immagini mammografiche che meritano attenzione, indicando il grado di sospetto e consentendo di confrontare gli esami nel tempo. Mammo Density, invece, classifica automaticamente la densità mammaria utilizzando immagini bidimensionali o tridimensionali. Non si tratta di sistemi destinati a formulare diagnosi autonome: il loro ruolo è fornire informazioni aggiuntive al medico che interpreta l'esame."
+      ],
+      "refs": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "heading": "Il contesto",
+      "paragraphs": [
+        "La donazione conclude una tappa di un percorso avviato prima dell'ultima campagna autunnale. Già il 29 settembre la Segreteria di Stato per la Sanità aveva annunciato che i fondi raccolti a partire dall'Ottobre Rosa 2025 avrebbero contribuito all'acquisizione di un programma per elaborare le immagini mammografiche. L'iniziativa si inserisce nel più ampio rafforzamento della Breast Unit sammarinese.",
+        "Per comprendere l'utilità di queste tecnologie occorre distinguere la rilevazione delle anomalie dalla misurazione della densità. Quest'ultima riguarda la composizione della mammella, in particolare la proporzione tra tessuti ghiandolari, fibrosi e adiposi. Come spiega il National Cancer Institute statunitense, una densità elevata non costituisce di per sé una malattia, ma può rendere meno visibili alcune alterazioni nelle mammografie ed è associata a un maggiore rischio di tumore al seno. Una classificazione più uniforme può quindi contribuire a una valutazione clinica più approfondita."
+      ],
+      "refs": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "heading": "Perché è importante",
+      "paragraphs": [
+        "Per le pazienti, il beneficio atteso consiste nella disponibilità di ulteriori strumenti a sostegno della valutazione radiologica. Gli specialisti potranno integrare le indicazioni dei programmi con la propria esperienza e con le altre informazioni cliniche, nell'ottica di definire percorsi di controllo più adatti alle caratteristiche individuali.",
+        "Resta però importante distinguere le potenzialità della tecnologia dai risultati effettivamente ottenuti. Le notizie sulla consegna non riportano ancora dati sulle prestazioni dei software nella realtà sanitaria sammarinese, né modifiche al calendario dello screening. Non risulta quindi possibile quantificare oggi eventuali aumenti delle diagnosi precoci o riduzioni dei tempi di attesa. La valutazione futura dell'impiego clinico sarà essenziale per capire quale miglioramento concreto questi strumenti apporteranno all'assistenza. Nel frattempo, l'iniziativa rappresenta un esempio di come il contributo della comunità possa tradursi in investimenti tecnologici per la sanità pubblica locale."
+      ],
+      "refs": [
+        1,
+        2,
+        3,
+        5
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Insider.sm",
+      "url": "https://insider.sm/san-marino-lintelligenza-artificiale-al-servizio-della-prevenzione-del-tumore-al-seno/",
+      "note": "Articolo del 28 dicembre 2026: documenta la consegna, i soggetti coinvolti e le finalità dei software."
+    },
+    {
+      "name": "TiSOStengo",
+      "url": "https://www.tisostengo.com/salute/san-marino-affida-all-ia-due-nuovi-strumenti-per-prevenire-il-tumore-al-seno-138328/",
+      "note": "Testata sanitaria: riporta la consegna del 28 dicembre e descrive le funzioni dei due programmi, anche sulla base delle informazioni dell'ISS."
+    },
+    {
+      "name": "Segreteria di Stato per la Sanità di San Marino",
+      "url": "https://www.sanita.sm/pub2/SanitaSM/dettaglio_notizia.html?idItem=2fd6054d-8c65-4f57-8b4f-64c6ea600fcc",
+      "note": "Fonte istituzionale del 29 settembre 2026: conferma il progetto precedente di acquisizione del software e il programma di potenziamento della Breast Unit."
+    },
+    {
+      "name": "DeepHealth",
+      "url": "https://deephealth.com/population-health/breast-solutions/",
+      "note": "Documentazione del produttore che conferma le funzionalità tecniche di Mammo Dx e Mammo Density."
+    },
+    {
+      "name": "National Cancer Institute",
+      "url": "https://www.cancer.gov/types/breast/screening/dense-breasts",
+      "note": "Fonte scientifica istituzionale indipendente che spiega la densità mammaria, il rischio oncologico e i limiti della mammografia."
+    }
+  ]
+}

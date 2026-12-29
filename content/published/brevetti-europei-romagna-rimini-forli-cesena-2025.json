@@ -1,0 +1,68 @@
+{
+  "slug": "brevetti-europei-romagna-rimini-forli-cesena-2025",
+  "title": "Brevetti europei, Rimini cresce mentre Forlì-Cesena rallenta: cosa raccontano i dati",
+  "summary": "Le elaborazioni diffuse il 28 dicembre delineano due andamenti opposti dell'innovazione romagnola. La meccanica e la manifattura avanzata pesano soprattutto nel Riminese.",
+  "category": "attualita",
+  "type": "notizia",
+  "date": "2026-12-29",
+  "sections": [
+    {
+      "heading": "Cosa è successo",
+      "paragraphs": [
+        "I nuovi dati provinciali sulle domande di brevetto europeo, riportati il 28 dicembre dalle testate locali sulla base delle elaborazioni della Camera di commercio della Romagna, mostrano una crescita contenuta nell'area di Rimini e Forlì-Cesena considerata nel suo insieme. Nel 2025 le pubblicazioni sono state 84, una in più rispetto all'anno precedente. Il risultato complessivo, però, nasconde una divergenza tra le due province.",
+        "Nel Riminese le richieste pubblicate dall'Ufficio europeo dei brevetti (EPO) sono passate da 47 a 53, con un incremento del 12,8%. A Forlì-Cesena sono invece scese da 36 a 31, registrando una flessione del 13,9%. Rapportando le pubblicazioni alla popolazione, Rimini raggiunge quota 16 ogni centomila abitanti, mentre Forlì-Cesena si ferma a 8. La media dell'Emilia-Romagna è pari a 21."
+      ],
+      "refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "heading": "Il contesto",
+      "paragraphs": [
+        "La fotografia restituisce un indizio interessante sulle specializzazioni del territorio, spesso associato al turismo e ai servizi. Delle 53 domande riminesi, 47 provengono da imprese e 6 da privati. Il comparto della meccanica e dei trasporti concentra 41 pubblicazioni; 24 domande appartengono inoltre alla categoria delle tecnologie abilitanti per la manifattura avanzata, che comprende applicazioni di automazione, robotica e intelligenza artificiale. Le due classificazioni non vanno sommate, perché descrivono aspetti differenti delle tecnologie brevettate.",
+        "Il confronto nazionale aiuta a ridimensionare le variazioni annuali. Secondo Unioncamere e Dintec, in Italia nel 2025 sono state pubblicate 4.618 domande europee, con una variazione del +0,1% rispetto al 2024. L'Emilia-Romagna ha registrato un aumento del 5,1%, confermandosi tra le regioni italiane con il maggior numero di pubblicazioni."
+      ],
+      "refs": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "heading": "Perché è importante",
+      "paragraphs": [
+        "Le domande di brevetto sono un indicatore utile per osservare la capacità di un sistema produttivo di sviluppare e proteggere soluzioni tecniche. Non equivalgono, tuttavia, a brevetti già concessi. L'EPO distingue infatti i documenti pubblicati durante la procedura di domanda da quelli relativi ai titoli effettivamente rilasciati. Inoltre, l'aumento delle richieste non misura direttamente la crescita del fatturato, dell'occupazione o degli investimenti.",
+        "Per cittadini, imprese e istituzioni locali, il dato riminese mette in evidenza una componente industriale che merita attenzione accanto all'economia turistica. Per comprendere se l'incremento sia destinato a consolidarsi, occorrerà seguirne l'evoluzione negli anni e confrontarla con altri indicatori. Su numeri provinciali relativamente piccoli, infatti, poche domande in più o in meno possono determinare variazioni percentuali rilevanti. La sfida è capire quante delle idee oggi documentate si tradurranno in prodotti, processi e competenze realmente utilizzati."
+      ],
+      "refs": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Romagna Notizie",
+      "url": "https://www.romagnanotizie.net/2026/12/28/brevetti-europei-forli-cesena-in-calo-del-139-rimini-cresce-del-128/158669/",
+      "note": "Articolo del 28 dicembre 2026: riporta i dati della Camera di commercio della Romagna per entrambe le province."
+    },
+    {
+      "name": "Altarimini",
+      "url": "https://altarimini.it/brevetti-europei-rimini-cresce-del-128-e-si-piazza-quarta-in-regione.php",
+      "note": "Articolo del 28 dicembre 2026: conferma, sulla base della stessa elaborazione camerale, i numeri riminesi e la distribuzione per richiedenti e settori."
+    },
+    {
+      "name": "Unioncamere",
+      "url": "https://www.unioncamere.gov.it/comunicazione-istituzionale-il-sistema-camerale/comunicati-stampa/brevetti-italiani-europa-4618-le-domande-pubblicate-01",
+      "note": "Fonte istituzionale dei dati nazionali e regionali elaborati con Dintec sui dati EPO."
+    },
+    {
+      "name": "Ufficio europeo dei brevetti (EPO)",
+      "url": "https://www.epo.org/en/searching-for-patents/technical/publication-server",
+      "note": "Fonte ufficiale che distingue pubblicazioni di domande e documenti relativi ai brevetti concessi."
+    }
+  ]
+}

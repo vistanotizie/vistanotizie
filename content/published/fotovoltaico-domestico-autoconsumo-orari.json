@@ -1,0 +1,67 @@
+{
+  "slug": "fotovoltaico-domestico-autoconsumo-orari",
+  "title": "Fotovoltaico domestico: perché conta anche quando consumiamo energia",
+  "summary": "Produrre molta elettricità con i pannelli solari non significa necessariamente sfruttarla tutta in casa. Conoscere le proprie abitudini di consumo aiuta a capire quanta dell'energia prodotta viene effettivamente utilizzata in casa.",
+  "category": "approfondimenti",
+  "type": "approfondimento",
+  "date": "2026-12-29",
+  "sections": [
+    {
+      "heading": "Produzione e autoconsumo non sono la stessa cosa",
+      "paragraphs": [
+        "Quando si parla di fotovoltaico domestico, l'attenzione si concentra spesso sulla quantità di energia prodotta nell'arco dell'anno. Tuttavia, per comprendere quanto un'abitazione riesca a sfruttare il proprio impianto, è altrettanto importante considerare il momento in cui l'elettricità viene utilizzata. L'autoconsumo rappresenta la parte della produzione destinata alle proprie necessità anziché immessa nella rete elettrica.",
+        "Immaginiamo una casa senza batteria che, in una giornata, produca 3 kWh durante le ore soleggiate e utilizzi contemporaneamente 1 kWh, senza altri consumi diurni. In condizioni ideali, il kilowattora utilizzato direttamente rappresenta l'autoconsumo, mentre i 2 kWh rimanenti possono essere immessi in rete. Se la sera la stessa abitazione richiede gli ultimi 2 kWh, quando i pannelli non producono più, dovrà prelevarli dalla rete. È un esempio semplificato che mostra perché avere produzione e consumo giornalieri equivalenti non significa necessariamente essere autosufficienti.",
+        "Nell'esempio, la quota di autoconsumo è circa un terzo: 1 kWh utilizzato su 3 prodotti. Nella stessa giornata la copertura del fabbisogno con energia solare è anch'essa di un terzo, ma i due indicatori possono avere valori molto diversi quando produzione e fabbisogno non coincidono."
+      ],
+      "refs": [
+        1,
+        4
+      ]
+    },
+    {
+      "heading": "Il ruolo delle stagioni e delle batterie",
+      "paragraphs": [
+        "Anche nelle abitazioni della Romagna la produzione fotovoltaica può cambiare sensibilmente durante l'anno. Orientamento dei moduli, inclinazione, ombreggiamenti e condizioni meteorologiche contribuiscono a determinare quanta elettricità venga generata. In inverno, nonostante i pannelli funzionino anche a basse temperature, le giornate più corte limitano generalmente le ore disponibili per produrre energia.",
+        "Una batteria può conservare parte dell'elettricità prodotta durante il giorno per utilizzarla successivamente. Non genera però nuova energia, ha una capacità limitata e comporta perdite durante il processo di accumulo e utilizzo. La sua utilità dipende quindi dalle caratteristiche dell'impianto e dalle abitudini degli occupanti. Anche chi possiede un sistema di accumulo può beneficiare di una migliore coincidenza tra produzione e consumi."
+      ],
+      "refs": [
+        2,
+        4
+      ]
+    },
+    {
+      "heading": "Come conoscere meglio i consumi di casa",
+      "paragraphs": [
+        "Un primo passo consiste nell'osservare i dati disponibili sulla propria bolletta e nel monitoraggio dell'impianto. ARERA mette inoltre a disposizione degli utenti italiani il Portale Consumi, attraverso il quale è possibile consultare lo storico dei consumi registrati, con intervalli anche di quindici minuti quando disponibili. Per chi ha già il fotovoltaico, questi dati sui prelievi dalla rete vanno integrati con quelli dell'impianto per ricostruire i consumi effettivi dell'abitazione.",
+        "Quando le esigenze familiari lo consentono, concentrare alcune attività domestiche nei momenti di maggiore produzione può ridurre la necessità di acquistare elettricità dalla rete. Non esiste però un orario ideale universale. Il principio è osservare il comportamento del proprio impianto, rispettare le normali condizioni di sicurezza degli apparecchi e adattare gradualmente le abitudini. L'obiettivo non è consumare di più, ma utilizzare meglio l'energia disponibile."
+      ],
+      "refs": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "GSE - Rapporto statistico Solare Fotovoltaico 2023",
+      "url": "https://www.gse.it/documenti_site/Documenti%20GSE/Rapporti%20statistici/Solare%20Fotovoltaico%20-%20Rapporto%20Statistico%202023.pdf#page=45",
+      "note": "Definizione di autoconsumo e distinzione tra energia prodotta e immessa nella rete."
+    },
+    {
+      "name": "ENEA - Consigli per usare al meglio il fotovoltaico anche d'inverno",
+      "url": "https://www.media.enea.it/comunicati-e-news/archivio-anni/anno-2023/energia-consigli-enea-per-usare-al-meglio-il-fotovoltaico-anche-d-inverno.html",
+      "note": "Conferma gli effetti della stagionalità, dell'orientamento e degli ombreggiamenti, oltre all'importanza di sincronizzare produzione e consumo domestico."
+    },
+    {
+      "name": "ARERA - Il Portale Consumi",
+      "url": "https://www.arera.it/consumatori/il-portale-consumi",
+      "note": "Descrive il servizio istituzionale gratuito per consultare i propri dati storici di consumo, anche con dettaglio quartorario se disponibile."
+    },
+    {
+      "name": "Commissione europea - Joint Research Centre, manuale PVGIS",
+      "url": "https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/using-pvgis-5/pvgis-5-user-manual_en",
+      "note": "Spiega il calcolo della produzione fotovoltaica su base oraria, il ruolo dei profili di consumo e il funzionamento dell'accumulo, comprese le perdite energetiche."
+    }
+  ]
+}
