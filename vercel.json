@@ -8,5 +8,11 @@
     "deploymentEnabled": {
       "preview-v2.2": false
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/redazione/",
+      "destination": "/api/redazione"
+    }
+  ]
 }

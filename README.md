@@ -37,3 +37,20 @@ Le quattro immagini iniziali sono illustrazioni originali generate con IA per ac
 4. Allega il pacchetto alla chat di progetto chiedendo di verificarlo e aggiungerlo al ramo di prova. Il pacchetto non è un JSON di bozze da reimportare.
 
 Il download non rimuove o sovrascrive articoli, non contatta GitHub, non attiva Vercel o API paganti e non pubblica nulla. Il trasferimento remoto richiede ancora una verifica e un'azione esplicita. Per aggiornare una copia locale, conserva la cartella precedente e trasferisci eventuali contenuti locali non ancora condivisi prima di abbandonarla.
+
+## Redazione online — prototipo in ramo di prova
+
+Il sito pubblico rimane statico. La pagina riservata `/redazione/` è gestita da una sola funzione Node in `api/redazione.js`. Legge i documenti dalla repository privata `vistanotizie/vistanotizie-redazione` (non collegarla a Vercel). Conserva le bozze fuori dal codice e dalla build pubblica. Il pannello locale resta disponibile ma non è necessario nel flusso online.
+
+### Configurazione (solo dopo la riattivazione e il collaudo di Vercel)
+- `REDAZIONE_GITHUB_TOKEN` (Secret): fine-grained personal access token, account vistanotizie, selezionare **solo** vistanotizie e vistanotizie-redazione, permesso repository Contents Read and write (Metadata Read automatico), scadenza definita. Non inserirlo in chat o nel repository. Rinnovare prima della scadenza.
+- `REDAZIONE_ACCESS_KEY` (Secret): 32 byte casuali crittograficamente sicuri in esadecimale (64 caratteri minuscoli), generati sul computer dell'utente, salvati nel suo gestore password. La chiave rimane esclusivamente nel gestore password e in Vercel. Ad esempio in PowerShell, con Node installato: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`. La rotazione invalida le sessioni e le firme di approvazione precedenti: riaprire e riapprovare gli articoli ancora in attesa; gli invii in sospeso devono essere riconciliati prima di ruotare.
+- `REDAZIONE_ORIGIN` (Config): origine HTTPS esatta e senza slash finale del dominio su cui è attivo il pannello.
+- `REDAZIONE_TARGET_BRANCH` (Config): inizialmente `preview-v2.2`, che ha deploy Git automatici disabilitati. Usare `main` soltanto dopo rilascio del nuovo sito, verifica delle quote e autorizzazione esplicita.
+- `REDAZIONE_PUBLISH_ENABLED` (Config): inizialmente `no`. Cambiare a `yes` dopo i test di accesso e invio a un ramo di prova; l'invio a main richiede una decisione separata. I segreti vanno limitati all'ambiente necessario.
+
+L'accesso è negato senza configurazione completa, la sessione dura 8 ore, i POST richiedono l'origine attesa. Le approvazioni sono firmate dal server. Le bozze approvate non vengono inviate al sito finché non vengono selezionate e confermate; l'aggiornamento Git è unico per lotto e non usa force push. L'archivio privato mantiene anche gli scartati e gli inviati. Un eventuale invio interrotto può essere ripreso dal pannello; non sovrascrive articoli o immagini in conflitto. L'invio riuscito a GitHub non equivale alla conclusione di un deployment.
+
+Formati e percorsi privati: vedere EDITORIA.md nella repository privata. Max 50 bozze attive, invio massimo 10 per volta, immagini facoltative JPG/PNG/WebP ≤400 KiB. La prima versione online permette di correggere titolo, sommario, categoria, tipo, sezioni e fonti già presenti; non permette ancora di caricare manualmente immagini nuove o aggiungere/togliere sezioni/fonti. Le immagini predisposte dall'automazione possono essere visualizzate e trasferite.
+
+Test: `npm test` (flusso HTTP con archivio simulato, senza chiamate a GitHub, e test del sito statico). Il collaudo effettivo su Vercel e sul repository privato con token reale resta da fare prima di attivare l'automazione giornaliera o la pubblicazione.
