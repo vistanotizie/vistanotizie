@@ -4,13 +4,14 @@ import path from 'node:path';
 import {randomBytes} from 'node:crypto';
 import {root,escape as e,readSet,parseBatch,saveBatch,approveDraft,getArticle,editDraft,moveArticle,validate} from './editorial.mjs';
 import {storePhoto} from './photos.mjs';
+import {makeRelease,italyDate} from './edition.mjs';
 import {studioPage,editPage} from './studio.mjs';
 import {build} from './build.mjs';
 const port=Number(process.env.PORT||3000), host='127.0.0.1';
 const token=randomBytes(32).toString('hex');
 const preview=path.join(root,'.preview');
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.xml':'application/xml; charset=utf-8','.txt':'text/plain; charset=utf-8','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp'};
-function send(res,status,body,type='text/html; charset=utf-8'){res.writeHead(status,{'Content-Type':type,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'same-origin'});res.end(body)}
+function send(res,status,body,type='text/html; charset=utf-8',extra={}){res.writeHead(status,{...extra,'Content-Type':type,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'same-origin'});res.end(body)}
 function json(res,status,body){return send(res,status,JSON.stringify(body),'application/json; charset=utf-8')}
 async function studio(message='',error=false,input=''){return studioPage({token,drafts:await readSet('drafts'),published:await readSet('published'),trash:await readSet('trash'),message,error,input})}
 let busy=false;
@@ -19,7 +20,7 @@ http.createServer(async(req,res)=>{
  try{
  if(![host+':'+port,'localhost:'+port].includes(req.headers.host))return send(res,403,'Host non consentito');
  const u=new URL(req.url,'http://'+host+':'+port);
- const action=u.pathname.split('/')[2],actions=['import','approve','edit','reopen','trash','restore'];
+ const action=u.pathname.split('/')[2],actions=['import','approve','edit','reopen','trash','restore','export'];
  if(req.method==='POST'&&u.pathname.startsWith('/studio/')&&actions.includes(action)){
    const api=action==='edit';
    const fail=(status,message)=>api?json(res,status,{error:message}):send(res,status,e(message));
@@ -31,6 +32,10 @@ http.createServer(async(req,res)=>{
     let data='';for await(const chunk of req){data+=chunk;if(data.length>8_000_000){return fail(413,'Richiesta troppo grande')}}
     const formData=new URLSearchParams(data);
     if(formData.get('token')!==token)return fail(403,'Token non valido. Ricarica la redazione.');
+    if(action==='export'){
+      const pack=await makeRelease(formData.getAll('selected'));
+      return send(res,200,JSON.stringify(pack,null,2)+'\n','application/json; charset=utf-8',{'Content-Disposition':'attachment; filename="VistaNotizie-edizione-'+italyDate()+'.json"'});
+    }
     let msg;const slug=formData.get('slug');
     if(action==='import'){input=formData.get('json')||'';const result=await saveBatch(parseBatch(input));msg=result.saved.length+' bozze importate. '+(result.skipped.length?'Duplicati saltati: '+result.skipped.join(' · '):'Apri le anteprime e verifica le fonti.')}
     else if(action==='approve'){if(formData.get('reviewed')!=='yes')throw Error('Conferma la revisione prima di approvare.');await approveDraft(slug);msg='Articolo approvato in locale. Non è stato pubblicato su internet.'}

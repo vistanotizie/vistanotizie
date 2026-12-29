@@ -76,6 +76,7 @@ export function parseBatch(raw){
  if(typeof raw!=='string')throw Error('Incolla o carica un file JSON.');
  const text=raw.trim().replace(/^\x60\x60\x60(?:json)?\s*\n([\s\S]*?)\n?\x60\x60\x60$/i,'$1').trim();
  let obj;try{obj=JSON.parse(text)}catch(err){throw Error('JSON non valido: '+err.message)}
+ if(obj?.schema==='vistanotizie-release-v1')throw Error('Questo è un pacchetto di articoli approvati: allegalo alla chat per la verifica, non importarlo come bozza.');
  const list=Array.isArray(obj)?obj:(Array.isArray(obj?.articles)?obj.articles:[obj]);
  if(!list.length||list.length>20)throw Error('Importa da 1 a 20 articoli per volta.');
  return list;

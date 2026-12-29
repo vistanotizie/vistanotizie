@@ -28,3 +28,12 @@ Non unire questa branch a main finché non sono verificati dati editoriali, ante
 ## Immagini e layout
 
 Le quattro immagini iniziali sono illustrazioni originali generate con IA per accompagnare i rispettivi articoli, non fotografie di luoghi o avvenimenti documentati. Nelle schede e nelle didascalie sono identificate come tali. Le copie WebP sono ottimizzate per il web e conservate localmente sul sito. Non si caricano immagini da terzi durante la navigazione e non si usano API di immagini a pagamento. Le eventuali fotografie reali aggiunte in futuro devono avere diritti verificati, credito e testo alternativo; gli articoli senza immagini rimangono leggibili senza segnaposto.
+
+## Preparare la prossima edizione
+
+1. Apri **Redazione → Edizione**, copia le istruzioni e incollale nella chat di dot. Il testo contiene la data italiana e fino a 60 titoli recenti (bozze, approvati e cestino) per ridurre i doppioni.
+2. Scarica il JSON ricevuto da dot e importalo nella redazione locale. Verifica le fonti, correggi il testo, aggiungi l'eventuale immagine con i relativi diritti e approva gli articoli idonei.
+3. Nella sezione degli articoli pronti seleziona quelli da trasferire e premi **Scarica pacchetto per GitHub**. Il file include solo gli articoli approvati selezionati e le immagini locali a cui fanno riferimento, con checksum SHA-256. Massimo 20 articoli e 10 MiB di immagini per pacchetto.
+4. Allega il pacchetto alla chat di progetto chiedendo di verificarlo e aggiungerlo al ramo di prova. Il pacchetto non è un JSON di bozze da reimportare.
+
+Il download non rimuove o sovrascrive articoli, non contatta GitHub, non attiva Vercel o API paganti e non pubblica nulla. Il trasferimento remoto richiede ancora una verifica e un'azione esplicita. Per aggiornare una copia locale, conserva la cartella precedente e trasferisci eventuali contenuti locali non ancora condivisi prima di abbandonarla.

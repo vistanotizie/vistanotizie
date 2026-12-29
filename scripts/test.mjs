@@ -10,6 +10,8 @@ import {root,validate,escape,duplicate,slugOK,parseBatch,similar} from './editor
 import {photoFormat} from './photos.mjs';
 import {demo} from './demo.mjs';
 import {jsonLd} from './seo.mjs';
+import {editionPrompt,italyDate} from './edition.mjs';
+import {createHash} from 'node:crypto';
 const exec=promisify(execFile);
 const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jR00AAAAASUVORK5CYII=','base64');
 test('guide demo valide',()=>{for(const a of demo)assert.deepEqual(validate(a),[])});
@@ -18,7 +20,15 @@ test('escape HTML, duplicati e somiglianza',()=>{assert.equal(escape('<script>')
 test('JSON singolo, lotto, contenitore e blocco di codice',()=>{
  assert.equal(parseBatch(JSON.stringify(demo[0])).length,1);assert.equal(parseBatch(JSON.stringify(demo)).length,3);assert.equal(parseBatch(JSON.stringify({articles:demo})).length,3);
  assert.equal(parseBatch('\x60\x60\x60json\n'+JSON.stringify(demo)+'\n\x60\x60\x60').length,3);
- assert.throws(()=>parseBatch('[]'));assert.throws(()=>parseBatch('testo '+JSON.stringify(demo)));
+ assert.throws(()=>parseBatch(JSON.stringify({schema:'vistanotizie-release-v1',articles:demo})),/pacchetto/);assert.throws(()=>parseBatch('[]'));assert.throws(()=>parseBatch('testo '+JSON.stringify(demo)));
+});
+test('edizione: giorno in Italia e titoli recenti senza testo degli articoli',()=>{
+ const now=new Date('2026-12-29T23:30:00Z');
+ assert.equal(italyDate(now),'2026-12-30');
+ const published=Array.from({length:61},(_,i)=>({...demo[0],slug:'titolo-'+String(i).padStart(2,'0'),title:'Titolo '+String(i).padStart(2,'0'),date:'2026-12-29'}));
+ const prompt=editionPrompt({now,published,drafts:[published[0]],trash:[published[1]]});
+ assert.match(prompt,/2026-12-30/);assert.match(prompt,/Titolo 00/);assert.match(prompt,/Titolo 59/);assert.doesNotMatch(prompt,/Titolo 60/);
+ assert.ok(!prompt.includes(demo[0].sections[0].paragraphs[0]));assert.match(prompt,/nessun servizio a pagamento/);
 });
 test('foto: formati ammessi, no SVG',()=>{assert.equal(photoFormat(png),'png');assert.throws(()=>photoFormat(Buffer.from('<svg></svg>')));assert.throws(()=>photoFormat(Buffer.from('not an image')));});
 async function fixture(t){
@@ -35,8 +45,8 @@ test('workflow HTTP completo e build pubblica',async t=>{
  const get=async p=>{let r=await fetch(base+p);assert.equal(r.status,200);return await r.text()};
  const studio=await fetch(base+'/studio');assert.equal(studio.headers.get('referrer-policy'),'same-origin');
  const html=await studio.text();const token=html.match(/name="token" value="([^"]+)"/)[1];
- assert.match(html,/Importa articoli/);assert.match(await get('/'),/Bolletta/);
- const post=async(p,fields,origin=base)=>{let r=await fetch(base+'/studio/'+p,{method:'POST',headers:{origin,'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({token,...fields})});return [r.status,await r.text()]};
+ assert.match(html,/Importa articoli/);assert.match(html,/Prepara l.edizione/);assert.match(await get('/'),/Bolletta/);
+ const post=async(p,fields,origin=base)=>{let r=await fetch(base+'/studio/'+p,{method:'POST',headers:{origin,'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({token,...fields})});return [r.status,await r.text(),r.headers]};
  const a={...demo[0],slug:'qa-one',title:'Articolo di collaudo: lettura della prima bolletta'};
  const b={...demo[1],slug:'qa-two',title:'Articolo di collaudo: mappa delle allerte'};
  let r=await post('import',{json:JSON.stringify([a,b])},'https://example.com');assert.equal(r[0],403);
@@ -55,6 +65,14 @@ test('workflow HTTP completo e build pubblica',async t=>{
  r=await post('approve',{slug:a.slug});assert.equal(r[0],400);
  r=await post('approve',{slug:a.slug,reviewed:'yes'});assert.equal(r[0],200);
  assert.match(await get('/articolo/qa-one/'),/Titolo modificato/);
+ r=await post('export',{});assert.equal(r[0],400);
+ r=await post('export',{selected:b.slug});assert.equal(r[0],400);
+ r=await post('export',{selected:a.slug},'https://example.com');assert.equal(r[0],403);
+ r=await post('export',{selected:a.slug});assert.equal(r[0],200,r[1]);assert.match(r[2].get('content-disposition'),/VistaNotizie-edizione-/);
+ const release=JSON.parse(r[1]);assert.equal(release.schema,'vistanotizie-release-v1');
+ assert.deepEqual(release.articles.map(x=>x.slug),[a.slug]);assert.equal(release.assets.length,1);
+ assert.equal(release.assets[0].path,saved.image.src.slice(1));assert.equal(release.assets[0].content,png.toString('base64'));assert.equal(release.assets[0].sha256,createHash('sha256').update(png).digest('hex'));
+ assert.ok(!r[1].includes(b.slug));
  await exec(process.execPath,['scripts/build.mjs'],{cwd:location});
  assert.ok(await fs.stat(path.join(location,'dist','articolo','qa-one','index.html')));
  assert.ok(await fs.stat(path.join(location,'dist',saved.image.src.slice(1))));
